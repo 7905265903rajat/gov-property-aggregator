@@ -1,0 +1,2036 @@
+<html lang="en"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UPAVP FCFS - Ready To Move Flats </title>
+    
+    <link href="/Fcfss/Content/fcfs/mynewcss/all.min.css" rel="stylesheet">
+    <link href="/Fcfss/Content/fcfs/mynewcss/sweetalert2.min.css" rel="stylesheet">
+    <script src="/Fcfss/Content/fcfs/mynewjs/jquery-3.6.0.min.js"></script>
+    <script src="/Fcfss/Content/fcfs/mynewjs/sweetalert2.all.min.js"></script><style>.swal2-popup.swal2-toast{box-sizing:border-box;grid-column:1/4 !important;grid-row:1/4 !important;grid-template-columns:min-content auto min-content;padding:1em;overflow-y:hidden;background:#fff;box-shadow:0 0 1px rgba(0,0,0,.075),0 1px 2px rgba(0,0,0,.075),1px 2px 4px rgba(0,0,0,.075),1px 3px 8px rgba(0,0,0,.075),2px 4px 16px rgba(0,0,0,.075);pointer-events:all}.swal2-popup.swal2-toast>*{grid-column:2}.swal2-popup.swal2-toast .swal2-title{margin:.5em 1em;padding:0;font-size:1em;text-align:initial}.swal2-popup.swal2-toast .swal2-loading{justify-content:center}.swal2-popup.swal2-toast .swal2-input{height:2em;margin:.5em;font-size:1em}.swal2-popup.swal2-toast .swal2-validation-message{font-size:1em}.swal2-popup.swal2-toast .swal2-footer{margin:.5em 0 0;padding:.5em 0 0;font-size:.8em}.swal2-popup.swal2-toast .swal2-close{grid-column:3/3;grid-row:1/99;align-self:center;width:.8em;height:.8em;margin:0;font-size:2em}.swal2-popup.swal2-toast .swal2-html-container{margin:.5em 1em;padding:0;overflow:initial;font-size:1em;text-align:initial}.swal2-popup.swal2-toast .swal2-html-container:empty{padding:0}.swal2-popup.swal2-toast .swal2-loader{grid-column:1;grid-row:1/99;align-self:center;width:2em;height:2em;margin:.25em}.swal2-popup.swal2-toast .swal2-icon{grid-column:1;grid-row:1/99;align-self:center;width:2em;min-width:2em;height:2em;margin:0 .5em 0 0}.swal2-popup.swal2-toast .swal2-icon .swal2-icon-content{display:flex;align-items:center;font-size:1.8em;font-weight:bold}.swal2-popup.swal2-toast .swal2-icon.swal2-success .swal2-success-ring{width:2em;height:2em}.swal2-popup.swal2-toast .swal2-icon.swal2-error [class^=swal2-x-mark-line]{top:.875em;width:1.375em}.swal2-popup.swal2-toast .swal2-icon.swal2-error [class^=swal2-x-mark-line][class$=left]{left:.3125em}.swal2-popup.swal2-toast .swal2-icon.swal2-error [class^=swal2-x-mark-line][class$=right]{right:.3125em}.swal2-popup.swal2-toast .swal2-actions{justify-content:flex-start;height:auto;margin:0;margin-top:.5em;padding:0 .5em}.swal2-popup.swal2-toast .swal2-styled{margin:.25em .5em;padding:.4em .6em;font-size:1em}.swal2-popup.swal2-toast .swal2-success{border-color:#a5dc86}.swal2-popup.swal2-toast .swal2-success [class^=swal2-success-circular-line]{position:absolute;width:1.6em;height:3em;transform:rotate(45deg);border-radius:50%}.swal2-popup.swal2-toast .swal2-success [class^=swal2-success-circular-line][class$=left]{top:-0.8em;left:-0.5em;transform:rotate(-45deg);transform-origin:2em 2em;border-radius:4em 0 0 4em}.swal2-popup.swal2-toast .swal2-success [class^=swal2-success-circular-line][class$=right]{top:-0.25em;left:.9375em;transform-origin:0 1.5em;border-radius:0 4em 4em 0}.swal2-popup.swal2-toast .swal2-success .swal2-success-ring{width:2em;height:2em}.swal2-popup.swal2-toast .swal2-success .swal2-success-fix{top:0;left:.4375em;width:.4375em;height:2.6875em}.swal2-popup.swal2-toast .swal2-success [class^=swal2-success-line]{height:.3125em}.swal2-popup.swal2-toast .swal2-success [class^=swal2-success-line][class$=tip]{top:1.125em;left:.1875em;width:.75em}.swal2-popup.swal2-toast .swal2-success [class^=swal2-success-line][class$=long]{top:.9375em;right:.1875em;width:1.375em}.swal2-popup.swal2-toast .swal2-success.swal2-icon-show .swal2-success-line-tip{animation:swal2-toast-animate-success-line-tip .75s}.swal2-popup.swal2-toast .swal2-success.swal2-icon-show .swal2-success-line-long{animation:swal2-toast-animate-success-line-long .75s}.swal2-popup.swal2-toast.swal2-show{animation:swal2-toast-show .5s}.swal2-popup.swal2-toast.swal2-hide{animation:swal2-toast-hide .1s forwards}div:where(.swal2-container){display:grid;position:fixed;z-index:1060;inset:0;box-sizing:border-box;grid-template-areas:"top-start     top            top-end" "center-start  center         center-end" "bottom-start  bottom-center  bottom-end";grid-template-rows:minmax(min-content, auto) minmax(min-content, auto) minmax(min-content, auto);height:100%;padding:.625em;overflow-x:hidden;transition:background-color .1s;-webkit-overflow-scrolling:touch}div:where(.swal2-container).swal2-backdrop-show,div:where(.swal2-container).swal2-noanimation{background:rgba(0,0,0,.4)}div:where(.swal2-container).swal2-backdrop-hide{background:rgba(0,0,0,0) !important}div:where(.swal2-container).swal2-top-start,div:where(.swal2-container).swal2-center-start,div:where(.swal2-container).swal2-bottom-start{grid-template-columns:minmax(0, 1fr) auto auto}div:where(.swal2-container).swal2-top,div:where(.swal2-container).swal2-center,div:where(.swal2-container).swal2-bottom{grid-template-columns:auto minmax(0, 1fr) auto}div:where(.swal2-container).swal2-top-end,div:where(.swal2-container).swal2-center-end,div:where(.swal2-container).swal2-bottom-end{grid-template-columns:auto auto minmax(0, 1fr)}div:where(.swal2-container).swal2-top-start>.swal2-popup{align-self:start}div:where(.swal2-container).swal2-top>.swal2-popup{grid-column:2;align-self:start;justify-self:center}div:where(.swal2-container).swal2-top-end>.swal2-popup,div:where(.swal2-container).swal2-top-right>.swal2-popup{grid-column:3;align-self:start;justify-self:end}div:where(.swal2-container).swal2-center-start>.swal2-popup,div:where(.swal2-container).swal2-center-left>.swal2-popup{grid-row:2;align-self:center}div:where(.swal2-container).swal2-center>.swal2-popup{grid-column:2;grid-row:2;align-self:center;justify-self:center}div:where(.swal2-container).swal2-center-end>.swal2-popup,div:where(.swal2-container).swal2-center-right>.swal2-popup{grid-column:3;grid-row:2;align-self:center;justify-self:end}div:where(.swal2-container).swal2-bottom-start>.swal2-popup,div:where(.swal2-container).swal2-bottom-left>.swal2-popup{grid-column:1;grid-row:3;align-self:end}div:where(.swal2-container).swal2-bottom>.swal2-popup{grid-column:2;grid-row:3;justify-self:center;align-self:end}div:where(.swal2-container).swal2-bottom-end>.swal2-popup,div:where(.swal2-container).swal2-bottom-right>.swal2-popup{grid-column:3;grid-row:3;align-self:end;justify-self:end}div:where(.swal2-container).swal2-grow-row>.swal2-popup,div:where(.swal2-container).swal2-grow-fullscreen>.swal2-popup{grid-column:1/4;width:100%}div:where(.swal2-container).swal2-grow-column>.swal2-popup,div:where(.swal2-container).swal2-grow-fullscreen>.swal2-popup{grid-row:1/4;align-self:stretch}div:where(.swal2-container).swal2-no-transition{transition:none !important}div:where(.swal2-container) div:where(.swal2-popup){display:none;position:relative;box-sizing:border-box;grid-template-columns:minmax(0, 100%);width:32em;max-width:100%;padding:0 0 1.25em;border:none;border-radius:5px;background:#fff;color:#545454;font-family:inherit;font-size:1rem}div:where(.swal2-container) div:where(.swal2-popup):focus{outline:none}div:where(.swal2-container) div:where(.swal2-popup).swal2-loading{overflow-y:hidden}div:where(.swal2-container) h2:where(.swal2-title){position:relative;max-width:100%;margin:0;padding:.8em 1em 0;color:inherit;font-size:1.875em;font-weight:600;text-align:center;text-transform:none;word-wrap:break-word}div:where(.swal2-container) div:where(.swal2-actions){display:flex;z-index:1;box-sizing:border-box;flex-wrap:wrap;align-items:center;justify-content:center;width:auto;margin:1.25em auto 0;padding:0}div:where(.swal2-container) div:where(.swal2-actions):not(.swal2-loading) .swal2-styled[disabled]{opacity:.4}div:where(.swal2-container) div:where(.swal2-actions):not(.swal2-loading) .swal2-styled:hover{background-image:linear-gradient(rgba(0, 0, 0, 0.1), rgba(0, 0, 0, 0.1))}div:where(.swal2-container) div:where(.swal2-actions):not(.swal2-loading) .swal2-styled:active{background-image:linear-gradient(rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.2))}div:where(.swal2-container) div:where(.swal2-loader){display:none;align-items:center;justify-content:center;width:2.2em;height:2.2em;margin:0 1.875em;animation:swal2-rotate-loading 1.5s linear 0s infinite normal;border-width:.25em;border-style:solid;border-radius:100%;border-color:#2778c4 rgba(0,0,0,0) #2778c4 rgba(0,0,0,0)}div:where(.swal2-container) button:where(.swal2-styled){margin:.3125em;padding:.625em 1.1em;transition:box-shadow .1s;box-shadow:0 0 0 3px rgba(0,0,0,0);font-weight:500}div:where(.swal2-container) button:where(.swal2-styled):not([disabled]){cursor:pointer}div:where(.swal2-container) button:where(.swal2-styled).swal2-confirm{border:0;border-radius:.25em;background:initial;background-color:#7066e0;color:#fff;font-size:1em}div:where(.swal2-container) button:where(.swal2-styled).swal2-confirm:focus{box-shadow:0 0 0 3px rgba(112,102,224,.5)}div:where(.swal2-container) button:where(.swal2-styled).swal2-deny{border:0;border-radius:.25em;background:initial;background-color:#dc3741;color:#fff;font-size:1em}div:where(.swal2-container) button:where(.swal2-styled).swal2-deny:focus{box-shadow:0 0 0 3px rgba(220,55,65,.5)}div:where(.swal2-container) button:where(.swal2-styled).swal2-cancel{border:0;border-radius:.25em;background:initial;background-color:#6e7881;color:#fff;font-size:1em}div:where(.swal2-container) button:where(.swal2-styled).swal2-cancel:focus{box-shadow:0 0 0 3px rgba(110,120,129,.5)}div:where(.swal2-container) button:where(.swal2-styled).swal2-default-outline:focus{box-shadow:0 0 0 3px rgba(100,150,200,.5)}div:where(.swal2-container) button:where(.swal2-styled):focus{outline:none}div:where(.swal2-container) button:where(.swal2-styled)::-moz-focus-inner{border:0}div:where(.swal2-container) div:where(.swal2-footer){margin:1em 0 0;padding:1em 1em 0;border-top:1px solid #eee;color:inherit;font-size:1em;text-align:center}div:where(.swal2-container) .swal2-timer-progress-bar-container{position:absolute;right:0;bottom:0;left:0;grid-column:auto !important;overflow:hidden;border-bottom-right-radius:5px;border-bottom-left-radius:5px}div:where(.swal2-container) div:where(.swal2-timer-progress-bar){width:100%;height:.25em;background:rgba(0,0,0,.2)}div:where(.swal2-container) img:where(.swal2-image){max-width:100%;margin:2em auto 1em}div:where(.swal2-container) button:where(.swal2-close){z-index:2;align-items:center;justify-content:center;width:1.2em;height:1.2em;margin-top:0;margin-right:0;margin-bottom:-1.2em;padding:0;overflow:hidden;transition:color .1s,box-shadow .1s;border:none;border-radius:5px;background:rgba(0,0,0,0);color:#ccc;font-family:monospace;font-size:2.5em;cursor:pointer;justify-self:end}div:where(.swal2-container) button:where(.swal2-close):hover{transform:none;background:rgba(0,0,0,0);color:#f27474}div:where(.swal2-container) button:where(.swal2-close):focus{outline:none;box-shadow:inset 0 0 0 3px rgba(100,150,200,.5)}div:where(.swal2-container) button:where(.swal2-close)::-moz-focus-inner{border:0}div:where(.swal2-container) .swal2-html-container{z-index:1;justify-content:center;margin:1em 1.6em .3em;padding:0;overflow:auto;color:inherit;font-size:1.125em;font-weight:normal;line-height:normal;text-align:center;word-wrap:break-word;word-break:break-word}div:where(.swal2-container) input:where(.swal2-input),div:where(.swal2-container) input:where(.swal2-file),div:where(.swal2-container) textarea:where(.swal2-textarea),div:where(.swal2-container) select:where(.swal2-select),div:where(.swal2-container) div:where(.swal2-radio),div:where(.swal2-container) label:where(.swal2-checkbox){margin:1em 2em 3px}div:where(.swal2-container) input:where(.swal2-input),div:where(.swal2-container) input:where(.swal2-file),div:where(.swal2-container) textarea:where(.swal2-textarea){box-sizing:border-box;width:auto;transition:border-color .1s,box-shadow .1s;border:1px solid #d9d9d9;border-radius:.1875em;background:rgba(0,0,0,0);box-shadow:inset 0 1px 1px rgba(0,0,0,.06),0 0 0 3px rgba(0,0,0,0);color:inherit;font-size:1.125em}div:where(.swal2-container) input:where(.swal2-input).swal2-inputerror,div:where(.swal2-container) input:where(.swal2-file).swal2-inputerror,div:where(.swal2-container) textarea:where(.swal2-textarea).swal2-inputerror{border-color:#f27474 !important;box-shadow:0 0 2px #f27474 !important}div:where(.swal2-container) input:where(.swal2-input):focus,div:where(.swal2-container) input:where(.swal2-file):focus,div:where(.swal2-container) textarea:where(.swal2-textarea):focus{border:1px solid #b4dbed;outline:none;box-shadow:inset 0 1px 1px rgba(0,0,0,.06),0 0 0 3px rgba(100,150,200,.5)}div:where(.swal2-container) input:where(.swal2-input)::placeholder,div:where(.swal2-container) input:where(.swal2-file)::placeholder,div:where(.swal2-container) textarea:where(.swal2-textarea)::placeholder{color:#ccc}div:where(.swal2-container) .swal2-range{margin:1em 2em 3px;background:#fff}div:where(.swal2-container) .swal2-range input{width:80%}div:where(.swal2-container) .swal2-range output{width:20%;color:inherit;font-weight:600;text-align:center}div:where(.swal2-container) .swal2-range input,div:where(.swal2-container) .swal2-range output{height:2.625em;padding:0;font-size:1.125em;line-height:2.625em}div:where(.swal2-container) .swal2-input{height:2.625em;padding:0 .75em}div:where(.swal2-container) .swal2-file{width:75%;margin-right:auto;margin-left:auto;background:rgba(0,0,0,0);font-size:1.125em}div:where(.swal2-container) .swal2-textarea{height:6.75em;padding:.75em}div:where(.swal2-container) .swal2-select{min-width:50%;max-width:100%;padding:.375em .625em;background:rgba(0,0,0,0);color:inherit;font-size:1.125em}div:where(.swal2-container) .swal2-radio,div:where(.swal2-container) .swal2-checkbox{align-items:center;justify-content:center;background:#fff;color:inherit}div:where(.swal2-container) .swal2-radio label,div:where(.swal2-container) .swal2-checkbox label{margin:0 .6em;font-size:1.125em}div:where(.swal2-container) .swal2-radio input,div:where(.swal2-container) .swal2-checkbox input{flex-shrink:0;margin:0 .4em}div:where(.swal2-container) label:where(.swal2-input-label){display:flex;justify-content:center;margin:1em auto 0}div:where(.swal2-container) div:where(.swal2-validation-message){align-items:center;justify-content:center;margin:1em 0 0;padding:.625em;overflow:hidden;background:#f0f0f0;color:#666;font-size:1em;font-weight:300}div:where(.swal2-container) div:where(.swal2-validation-message)::before{content:"!";display:inline-block;width:1.5em;min-width:1.5em;height:1.5em;margin:0 .625em;border-radius:50%;background-color:#f27474;color:#fff;font-weight:600;line-height:1.5em;text-align:center}div:where(.swal2-container) .swal2-progress-steps{flex-wrap:wrap;align-items:center;max-width:100%;margin:1.25em auto;padding:0;background:rgba(0,0,0,0);font-weight:600}div:where(.swal2-container) .swal2-progress-steps li{display:inline-block;position:relative}div:where(.swal2-container) .swal2-progress-steps .swal2-progress-step{z-index:20;flex-shrink:0;width:2em;height:2em;border-radius:2em;background:#2778c4;color:#fff;line-height:2em;text-align:center}div:where(.swal2-container) .swal2-progress-steps .swal2-progress-step.swal2-active-progress-step{background:#2778c4}div:where(.swal2-container) .swal2-progress-steps .swal2-progress-step.swal2-active-progress-step~.swal2-progress-step{background:#add8e6;color:#fff}div:where(.swal2-container) .swal2-progress-steps .swal2-progress-step.swal2-active-progress-step~.swal2-progress-step-line{background:#add8e6}div:where(.swal2-container) .swal2-progress-steps .swal2-progress-step-line{z-index:10;flex-shrink:0;width:2.5em;height:.4em;margin:0 -1px;background:#2778c4}div:where(.swal2-icon){position:relative;box-sizing:content-box;justify-content:center;width:5em;height:5em;margin:2.5em auto .6em;border:0.25em solid rgba(0,0,0,0);border-radius:50%;border-color:#000;font-family:inherit;line-height:5em;cursor:default;user-select:none}div:where(.swal2-icon) .swal2-icon-content{display:flex;align-items:center;font-size:3.75em}div:where(.swal2-icon).swal2-error{border-color:#f27474;color:#f27474}div:where(.swal2-icon).swal2-error .swal2-x-mark{position:relative;flex-grow:1}div:where(.swal2-icon).swal2-error [class^=swal2-x-mark-line]{display:block;position:absolute;top:2.3125em;width:2.9375em;height:.3125em;border-radius:.125em;background-color:#f27474}div:where(.swal2-icon).swal2-error [class^=swal2-x-mark-line][class$=left]{left:1.0625em;transform:rotate(45deg)}div:where(.swal2-icon).swal2-error [class^=swal2-x-mark-line][class$=right]{right:1em;transform:rotate(-45deg)}div:where(.swal2-icon).swal2-error.swal2-icon-show{animation:swal2-animate-error-icon .5s}div:where(.swal2-icon).swal2-error.swal2-icon-show .swal2-x-mark{animation:swal2-animate-error-x-mark .5s}div:where(.swal2-icon).swal2-warning{border-color:#facea8;color:#f8bb86}div:where(.swal2-icon).swal2-warning.swal2-icon-show{animation:swal2-animate-error-icon .5s}div:where(.swal2-icon).swal2-warning.swal2-icon-show .swal2-icon-content{animation:swal2-animate-i-mark .5s}div:where(.swal2-icon).swal2-info{border-color:#9de0f6;color:#3fc3ee}div:where(.swal2-icon).swal2-info.swal2-icon-show{animation:swal2-animate-error-icon .5s}div:where(.swal2-icon).swal2-info.swal2-icon-show .swal2-icon-content{animation:swal2-animate-i-mark .8s}div:where(.swal2-icon).swal2-question{border-color:#c9dae1;color:#87adbd}div:where(.swal2-icon).swal2-question.swal2-icon-show{animation:swal2-animate-error-icon .5s}div:where(.swal2-icon).swal2-question.swal2-icon-show .swal2-icon-content{animation:swal2-animate-question-mark .8s}div:where(.swal2-icon).swal2-success{border-color:#a5dc86;color:#a5dc86}div:where(.swal2-icon).swal2-success [class^=swal2-success-circular-line]{position:absolute;width:3.75em;height:7.5em;transform:rotate(45deg);border-radius:50%}div:where(.swal2-icon).swal2-success [class^=swal2-success-circular-line][class$=left]{top:-0.4375em;left:-2.0635em;transform:rotate(-45deg);transform-origin:3.75em 3.75em;border-radius:7.5em 0 0 7.5em}div:where(.swal2-icon).swal2-success [class^=swal2-success-circular-line][class$=right]{top:-0.6875em;left:1.875em;transform:rotate(-45deg);transform-origin:0 3.75em;border-radius:0 7.5em 7.5em 0}div:where(.swal2-icon).swal2-success .swal2-success-ring{position:absolute;z-index:2;top:-0.25em;left:-0.25em;box-sizing:content-box;width:100%;height:100%;border:.25em solid rgba(165,220,134,.3);border-radius:50%}div:where(.swal2-icon).swal2-success .swal2-success-fix{position:absolute;z-index:1;top:.5em;left:1.625em;width:.4375em;height:5.625em;transform:rotate(-45deg)}div:where(.swal2-icon).swal2-success [class^=swal2-success-line]{display:block;position:absolute;z-index:2;height:.3125em;border-radius:.125em;background-color:#a5dc86}div:where(.swal2-icon).swal2-success [class^=swal2-success-line][class$=tip]{top:2.875em;left:.8125em;width:1.5625em;transform:rotate(45deg)}div:where(.swal2-icon).swal2-success [class^=swal2-success-line][class$=long]{top:2.375em;right:.5em;width:2.9375em;transform:rotate(-45deg)}div:where(.swal2-icon).swal2-success.swal2-icon-show .swal2-success-line-tip{animation:swal2-animate-success-line-tip .75s}div:where(.swal2-icon).swal2-success.swal2-icon-show .swal2-success-line-long{animation:swal2-animate-success-line-long .75s}div:where(.swal2-icon).swal2-success.swal2-icon-show .swal2-success-circular-line-right{animation:swal2-rotate-success-circular-line 4.25s ease-in}[class^=swal2]{-webkit-tap-highlight-color:rgba(0,0,0,0)}.swal2-show{animation:swal2-show .3s}.swal2-hide{animation:swal2-hide .15s forwards}.swal2-noanimation{transition:none}.swal2-scrollbar-measure{position:absolute;top:-9999px;width:50px;height:50px;overflow:scroll}.swal2-rtl .swal2-close{margin-right:initial;margin-left:0}.swal2-rtl .swal2-timer-progress-bar{right:0;left:auto}@keyframes swal2-toast-show{0%{transform:translateY(-0.625em) rotateZ(2deg)}33%{transform:translateY(0) rotateZ(-2deg)}66%{transform:translateY(0.3125em) rotateZ(2deg)}100%{transform:translateY(0) rotateZ(0deg)}}@keyframes swal2-toast-hide{100%{transform:rotateZ(1deg);opacity:0}}@keyframes swal2-toast-animate-success-line-tip{0%{top:.5625em;left:.0625em;width:0}54%{top:.125em;left:.125em;width:0}70%{top:.625em;left:-0.25em;width:1.625em}84%{top:1.0625em;left:.75em;width:.5em}100%{top:1.125em;left:.1875em;width:.75em}}@keyframes swal2-toast-animate-success-line-long{0%{top:1.625em;right:1.375em;width:0}65%{top:1.25em;right:.9375em;width:0}84%{top:.9375em;right:0;width:1.125em}100%{top:.9375em;right:.1875em;width:1.375em}}@keyframes swal2-show{0%{transform:scale(0.7)}45%{transform:scale(1.05)}80%{transform:scale(0.95)}100%{transform:scale(1)}}@keyframes swal2-hide{0%{transform:scale(1);opacity:1}100%{transform:scale(0.5);opacity:0}}@keyframes swal2-animate-success-line-tip{0%{top:1.1875em;left:.0625em;width:0}54%{top:1.0625em;left:.125em;width:0}70%{top:2.1875em;left:-0.375em;width:3.125em}84%{top:3em;left:1.3125em;width:1.0625em}100%{top:2.8125em;left:.8125em;width:1.5625em}}@keyframes swal2-animate-success-line-long{0%{top:3.375em;right:2.875em;width:0}65%{top:3.375em;right:2.875em;width:0}84%{top:2.1875em;right:0;width:3.4375em}100%{top:2.375em;right:.5em;width:2.9375em}}@keyframes swal2-rotate-success-circular-line{0%{transform:rotate(-45deg)}5%{transform:rotate(-45deg)}12%{transform:rotate(-405deg)}100%{transform:rotate(-405deg)}}@keyframes swal2-animate-error-x-mark{0%{margin-top:1.625em;transform:scale(0.4);opacity:0}50%{margin-top:1.625em;transform:scale(0.4);opacity:0}80%{margin-top:-0.375em;transform:scale(1.15)}100%{margin-top:0;transform:scale(1);opacity:1}}@keyframes swal2-animate-error-icon{0%{transform:rotateX(100deg);opacity:0}100%{transform:rotateX(0deg);opacity:1}}@keyframes swal2-rotate-loading{0%{transform:rotate(0deg)}100%{transform:rotate(360deg)}}@keyframes swal2-animate-question-mark{0%{transform:rotateY(-360deg)}100%{transform:rotateY(0)}}@keyframes swal2-animate-i-mark{0%{transform:rotateZ(45deg);opacity:0}25%{transform:rotateZ(-25deg);opacity:.4}50%{transform:rotateZ(15deg);opacity:.8}75%{transform:rotateZ(-5deg);opacity:1}100%{transform:rotateX(0);opacity:1}}body.swal2-shown:not(.swal2-no-backdrop):not(.swal2-toast-shown){overflow:hidden}body.swal2-height-auto{height:auto !important}body.swal2-no-backdrop .swal2-container{background-color:rgba(0,0,0,0) !important;pointer-events:none}body.swal2-no-backdrop .swal2-container .swal2-popup{pointer-events:all}body.swal2-no-backdrop .swal2-container .swal2-modal{box-shadow:0 0 10px rgba(0,0,0,.4)}@media print{body.swal2-shown:not(.swal2-no-backdrop):not(.swal2-toast-shown){overflow-y:scroll !important}body.swal2-shown:not(.swal2-no-backdrop):not(.swal2-toast-shown)>[aria-hidden=true]{display:none}body.swal2-shown:not(.swal2-no-backdrop):not(.swal2-toast-shown) .swal2-container{position:static !important}}body.swal2-toast-shown .swal2-container{box-sizing:border-box;width:360px;max-width:100%;background-color:rgba(0,0,0,0);pointer-events:none}body.swal2-toast-shown .swal2-container.swal2-top{inset:0 auto auto 50%;transform:translateX(-50%)}body.swal2-toast-shown .swal2-container.swal2-top-end,body.swal2-toast-shown .swal2-container.swal2-top-right{inset:0 0 auto auto}body.swal2-toast-shown .swal2-container.swal2-top-start,body.swal2-toast-shown .swal2-container.swal2-top-left{inset:0 auto auto 0}body.swal2-toast-shown .swal2-container.swal2-center-start,body.swal2-toast-shown .swal2-container.swal2-center-left{inset:50% auto auto 0;transform:translateY(-50%)}body.swal2-toast-shown .swal2-container.swal2-center{inset:50% auto auto 50%;transform:translate(-50%, -50%)}body.swal2-toast-shown .swal2-container.swal2-center-end,body.swal2-toast-shown .swal2-container.swal2-center-right{inset:50% 0 auto auto;transform:translateY(-50%)}body.swal2-toast-shown .swal2-container.swal2-bottom-start,body.swal2-toast-shown .swal2-container.swal2-bottom-left{inset:auto auto 0 0}body.swal2-toast-shown .swal2-container.swal2-bottom{inset:auto auto 0 50%;transform:translateX(-50%)}body.swal2-toast-shown .swal2-container.swal2-bottom-end,body.swal2-toast-shown .swal2-container.swal2-bottom-right{inset:auto 0 0 auto}</style>
+
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #e74c3c;
+            --light-color: #ecf0f1;
+            --dark-color: #34495e;
+            --govt-blue: #1a5276;
+            --filter-blue: linear-gradient(to right, #1a5276, #2874a6);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html, body {
+            height: 100%;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            background-color: #f8f9fa;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .main-content {
+            flex: 1;
+        }
+
+        .header {
+            background-color: var(--govt-blue);
+            color: white;
+            padding: 12px 0;
+            border-bottom: 4px solid #f39c12;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: relative;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+
+            .logo img {
+                height: 60px;
+                margin-right: 10px;
+                width: 350px;
+            }
+
+        .header-center {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            text-align: center;
+        }
+
+            .header-center h2 {
+                font-size: 1.3rem;
+                margin: 0;
+                white-space: nowrap;
+            }
+
+        .user-actions a {
+            color: white;
+            text-decoration: none;
+            margin-left: 15px;
+            font-size: 0.95rem;
+            white-space: nowrap;
+        }
+
+            .user-actions a:hover {
+                text-decoration: underline;
+            }
+
+        .mycontainer {
+            width: 98%;
+            max-width: 1800px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        /* Footer */
+        .footer {
+            background-color: var(--govt-blue);
+            color: white;
+            padding: 20px 0;
+            font-size: 0.85rem;
+            text-align: center;
+            margin-top: auto; /* Keeps it at the bottom */
+            border-top: 3px solid #ff6113;
+            box-shadow: 0 -2px 6px rgba(0,0,0,0.15);
+        }
+
+        .footer-content {
+            max-width: 900px;
+            margin: 0 auto;
+            line-height: 1.6 !important;
+        }
+
+        /* Responsive */
+        @media (max-width: 1200px) {
+            .logo img {
+                height: 50px;
+                margin-right: 10px;
+                width: 260px;
+            }
+
+            .header-center {
+                position: absolute;
+                left: 51%;
+                transform: translateX(-50%);
+                text-align: center;
+            }
+        }
+
+        @media (max-width: 992px) {
+            .header-center {
+                position: static;
+                transform: none;
+                margin: 10px 0;
+                order: 3;
+                width: 100%;
+            }
+
+            .header-content {
+                flex-direction: column;
+            }
+
+            .user-actions {
+                margin-top: 10px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .header-center h2 {
+                font-size: 1.1rem;
+            }
+
+            .logo img {
+                width: 280px;
+            }
+        }
+    </style>
+    <style>
+        .user-actions .dropdown .user-name {
+            color: white;
+            text-decoration: none;
+            font-size: 0.95rem;
+            cursor: pointer;
+            padding: 5px 10px;
+        }
+
+        .user-actions .dropdown .dropdown-menu {
+            display: none;
+            position: absolute;
+            background: white;
+            min-width: 180px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+            border-radius: 5px;
+            top: 30px;
+            right: 0;
+            z-index: 999;
+        }
+
+            .user-actions .dropdown .dropdown-menu a {
+                display: block;
+                color: #333;
+                padding: 8px 12px;
+                text-decoration: none;
+                font-size: 0.9rem;
+            }
+
+                .user-actions .dropdown .dropdown-menu a:hover {
+                    background: #f2f2f2;
+                }
+
+        .user-actions .dropdown:hover .dropdown-menu {
+            display: block;
+        }
+
+        .header-center {
+            text-align: center;
+            margin: 0;
+        }
+        /* Animated glowing English title */
+.animated-title {
+    font-size: 1.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: #f37636; /* main orange shade */
+    position: relative;
+    display: inline-block;
+  
+    animation: glowPulse 2s infinite ease-in-out alternate;
+}
+
+/* Smooth glowing pulse animation */
+@keyframes glowPulse {
+    0% {
+        color:
+           #f37636
+          
+    }
+        50% {
+            color: #ffee5f
+        }
+        100% {
+            color: #f9f702;
+        }
+}
+
+    </style>
+    <script>
+        // Disable F12, Ctrl+Shift+I, Ctrl+U, etc.
+        document.onkeydown = function (e) {
+            if (e.keyCode == 123) { // F12
+                return false;
+            }
+            if (e.ctrlKey && e.shiftKey && (e.keyCode == 73 || e.keyCode == 74)) { // Ctrl+Shift+I or Ctrl+Shift+J
+                return false;
+            }
+            if (e.ctrlKey && e.keyCode == 85) { // Ctrl+U
+                return false;
+            }
+        };
+
+        // Disable right-click
+        document.addEventListener('contextmenu', event => event.preventDefault());
+    </script>
+    
+
+
+    <style>
+        /* Overlay */
+        .custom-modal {
+            display: none;
+            position: fixed;
+            z-index: 9999;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.55);
+            justify-content: center;
+            align-items: center;
+            font-family: "Segoe UI", Arial, sans-serif;
+        }
+
+        /* Modal Box */
+        .custom-modal-content {
+            position: relative;
+            width: 370px;
+            max-width: 90%;
+            background: linear-gradient(180deg, #f6faff 0%, #ffffff 100%);
+            border-radius: 16px;
+            box-shadow: 0 6px 25px rgba(0, 0, 0, 0.25);
+            text-align: center;
+            padding: 70px 25px 30px;
+            animation: slideDown 0.35s ease-in-out;
+        }
+
+        /* Logo Circle */
+        .logo-circle {
+            position: absolute;
+            top: -40px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #fff;
+            border-radius: 50%;
+            width: 80px;
+            height: 80px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+            .logo-circle img {
+                width: 70px;
+                height: auto;
+                border-radius: 50%;
+            }
+
+        .modal-title {
+            color: #0047ab;
+            font-weight: 700;
+            margin-bottom: 10px;
+            font-size: 1.3rem;
+        }
+
+        .highlight {
+            color: #111;
+            font-size: 1rem;
+            margin: 10px 0;
+        }
+
+        .info-text {
+            color: #333;
+            font-size: 0.95rem;
+            margin-bottom: 20px;
+            line-height: 1.4;
+        }
+
+        .close-btn {
+            background: linear-gradient(135deg, #4dafff, #007bff);
+            color: #fff;
+            border: none;
+            border-radius: 10px;
+            padding: 10px 24px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: 0.2s ease;
+            box-shadow: 0 2px 6px rgba(0, 123, 255, 0.4);
+        }
+
+            .close-btn:hover {
+                background: linear-gradient(135deg, #3a8be0, #0056b3);
+            }
+
+        /* Animation */
+        @keyframes slideDown {
+            from {
+                transform: translateY(-30px);
+                opacity: 0;
+            }
+
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+    </style>
+
+    <style>
+
+        .filter-section {
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            background-color: #f9f9f9;
+        }
+
+        .filter-mycontainer {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            align-items: flex-end;
+        }
+
+        .filter-group {
+            flex: 1;
+            min-width: 200px;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+            .filter-group label {
+                display: flex;
+                align-items: center;
+                gap: 8px;
+                font-size: 0.95rem;
+                font-weight: 500;
+            }
+
+                .filter-group label i {
+                    font-size: 1.1rem;
+                    color: #f39c12;
+                }
+
+            .filter-group select {
+                padding: 10px 12px;
+                border: 1px solid #ccc;
+                border-radius: 4px;
+                background-color: white;
+                font-size: 0.9rem;
+                cursor: pointer;
+                width: 100%;
+            }
+
+        .range-mycontainer {
+            padding: 0 15px;
+            border-radius: 6px;
+        }
+
+        .range-slider {
+            width: 100%;
+            height: 6px;
+            background: rgba(0, 0, 0, 0.1);
+            border-radius: 3px;
+            outline: none;
+            margin: 12px 0;
+        }
+
+            .range-slider::-webkit-slider-thumb {
+                -webkit-appearance: none;
+                width: 20px;
+                height: 20px;
+                background: var(--secondary-color);
+                border-radius: 50%;
+                cursor: pointer;
+                transition: all 0.3s ease;
+            }
+
+                .range-slider::-webkit-slider-thumb:hover {
+                    transform: scale(1.2);
+                    box-shadow: 0 0 0 4px rgba(231, 76, 60, 0.2);
+                }
+
+        .range-values {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.85rem;
+            margin-top: 5px;
+        }
+
+        .filter-actions {
+            display: flex;
+            gap: 15px;
+            margin-left: auto;
+            align-self: center;
+            flex-wrap: nowrap;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.95rem;
+            white-space: nowrap;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+            .btn:hover {
+                transform: translateY(-2px);
+                box-shadow: 0 3px 8px rgba(0,0,0,0.2);
+            }
+
+        .btn-primary {
+            background-color: var(--secondary-color);
+            color: white;
+        }
+
+        .btn-secondary {
+            background-color: white;
+            color: var(--govt-blue);
+        }
+
+
+        .section-title-mycontainer {
+            display: flex;
+            align-items: center;
+            margin: 20px 0 15px;
+            gap: 10px;
+            border-bottom: 2px solid var(--govt-blue);
+            padding-bottom: 8px;
+        }
+
+        .section-title {
+            font-size: 1.4rem;
+            color: var(--govt-blue);
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .city-name {
+            font-size: 1.4rem;
+            color: var(--secondary-color);
+            font-weight: 700;
+        }
+
+        .property-listings {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+            margin: 15px 0;
+        }
+
+        .property-card {
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            background: white;
+            position: relative;
+            transform-origin: center;
+        }
+
+            .property-card:hover {
+                transform: translateY(-8px) scale(1.02);
+                box-shadow: 0 12px 25px rgba(0,0,0,0.15);
+                border-color: var(--secondary-color);
+            }
+
+                .property-card:hover::after {
+                    content: '';
+                    position: absolute;
+                    top: 0;
+                    left: 0;
+                    right: 0;
+                    height: 4px;
+                    background: var(--secondary-color);
+                    z-index: 2;
+                }
+
+
+        .property-image {
+            height: 200px;
+            background-color: #e9ecef;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+            transition: transform 0.5s ease, filter 0.5s ease;
+            overflow: hidden;
+        }
+
+        .property-card:hover .property-image {
+            transform: scale(1.08);
+            filter: brightness(1.05);
+        }
+
+
+        .property-image::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.05);
+            transition: background 0.5s ease;
+        }
+
+        .property-card:hover .property-image::after {
+            background: rgba(0, 0, 0, 0.08);
+        }
+
+        .property-status {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            display: inline-block;
+            padding: 4px 10px;
+            background-color: #27ae60;
+            color: white;
+            border-radius: 3px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            z-index: 1;
+        }
+
+        .property-details {
+            padding: 18px;
+        }
+
+        .property-title {
+            font-size: 1.2rem;
+            margin: 0 0 8px 0;
+            color: var(--primary-color);
+            font-weight: 700;
+            min-height: 61px;
+        }
+
+        .property-location {
+            color: var(--secondary-color);
+            font-size: 0.95rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        .property-features {
+            margin-bottom: 15px;
+            font-size: 0.95rem;
+            line-height: 1.6;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .feature-item {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            background: #f5f7fa;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 1rem;
+        }
+
+            .feature-item i {
+                color: var(--govt-blue);
+            }
+
+        .property-price {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--secondary-color);
+            margin: 15px 0;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-view {
+            display: block;
+            text-align: center;
+            background-color: #596262;
+            color: white;
+            padding: 12px;
+            border-radius: 4px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+            .btn-view:hover {
+                background-color: var(--govt-blue);
+                transform: translateY(-2px);
+                box-shadow: 0 3px 8px rgba(0,0,0,0.15);
+            }
+
+
+        .pagination {
+            margin: 25px 0 15px;
+            display: flex;
+            justify-content: flex-end;
+        }
+
+            .pagination a {
+                display: inline-block;
+                padding: 8px 15px;
+                margin-right: 5px;
+                border: 1px solid #ddd;
+                text-decoration: none;
+                color: var(--govt-blue);
+                border-radius: 4px;
+                font-weight: 500;
+                transition: all 0.3s ease;
+            }
+
+                .pagination a:hover {
+                    background-color: #e9ecef;
+                }
+
+                .pagination a.active {
+                    background-color: var(--govt-blue);
+                    color: white;
+                    border-color: var(--govt-blue);
+                }
+
+
+
+
+        @media (max-width: 1200px) {
+            .filter-mycontainer {
+                <!-- flex-direction: column; -->
+                align-items: stretch;
+            }
+
+            .filter-actions {
+                margin-left: 0;
+                justify-content: center;
+            }
+        }
+
+        @media (max-width: 992px) {
+            .property-listings {
+                grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            }
+        }
+
+        @media (max-width: 768px) {
+            .section-title-mycontainer {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .pagination {
+                justify-content: center;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .property-listings {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+
+    <script>
+        $(document).ready(function () {
+            const errorMsg = "";
+            const MainerrorMsg = "";
+
+            if (errorMsg) {
+                Swal.fire({
+                    icon: "error",
+                    title: "",
+                    text: errorMsg
+                });
+            }
+            if (MainerrorMsg) {
+                console.log(MainerrorMsg);
+            }
+        });
+    </script>
+
+    <style>
+        .faq-section {
+            position: relative;
+            padding: 40px 20px;
+            border-radius: 15px;
+            overflow: hidden;
+            background: linear-gradient(135deg, #e0f7fa, #ffffff);
+        }
+
+        .faq-bg-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(255,255,255,0.7);
+            z-index: 0;
+        }
+
+        .faq-section > * {
+            position: relative;
+            z-index: 1;
+        }
+
+        h2 {
+            text-align: center;
+            /*   color: #007bff;*/
+            margin-bottom: 10px;
+        }
+
+        .faq-item {
+            background: #fff;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            overflow: hidden;
+            border-left: 5px solid #007bff;
+            /* Remove unwanted padding/border from other CSS */
+            padding: 0 !important;
+            border-bottom: none !important;
+        }
+
+        .faq-question {
+            padding: 15px 20px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: bold;
+            font-size: 16px;
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease;
+            padding: 0 20px;
+            font-size: 15px;
+            line-height: 1.5;
+            background: #f8f8f8;
+        }
+
+        .faq-item.active .faq-answer {
+            max-height: 300px;
+            padding: 15px 20px;
+        }
+
+        .faq-icon {
+            font-size: 20px;
+            transition: transform 0.3s ease;
+        }
+
+        .faq-item.active .faq-icon {
+            transform: rotate(45deg);
+        }
+    </style>
+
+
+    <script type="text/javascript">
+        document.addEventListener('DOMContentLoaded', function () {
+            //let currentIndex = 0;
+            //const slides = document.querySelectorAll('.slide');
+            //const totalSlides = slides.length;
+            //const slider = document.querySelector('.slider');
+
+            //function nextSlide() {
+            //    currentIndex = (currentIndex + 1) % totalSlides;
+            //    updateSliderPosition();
+            //}
+
+            //function prevSlide() {
+            //    currentIndex = (currentIndex - 1 + totalSlides) % totalSlides;
+            //    updateSliderPosition();
+            //}
+
+            //function updateSliderPosition() {
+            //    slider.style.transform = `translateX(-${currentIndex * 100}%)`;
+            //}
+
+            //document.querySelector('.nav-arrow.right').addEventListener('click', nextSlide);
+            //document.querySelector('.nav-arrow.left').addEventListener('click', prevSlide);
+
+            //setInterval(nextSlide, 4000);
+            const slides = document.querySelectorAll('.slide');
+            const slider = document.querySelector('.slider');
+            let currentIndex = 0;
+
+            function showSlide(index) {
+                if (index >= slides.length) currentIndex = 0;
+                else if (index < 0) currentIndex = slides.length - 1;
+                else currentIndex = index;
+
+                slider.style.transform = `translateX(-${currentIndex * 100}%)`;
+            }
+
+            document.querySelector('.nav-arrow.right').addEventListener('click', () => showSlide(currentIndex + 1));
+            document.querySelector('.nav-arrow.left').addEventListener('click', () => showSlide(currentIndex - 1));
+
+            setInterval(() => showSlide(currentIndex + 1), 5000);
+
+        });
+    </script>
+
+    <script>
+        const faqItems = document.querySelectorAll('.faq-item');
+
+        faqItems.forEach(item => {
+            const question = item.querySelector('.faq-question');
+            question.addEventListener('click', () => {
+
+                item.classList.toggle('active');
+
+
+                faqItems.forEach(otherItem => {
+                    if (otherItem !== item) {
+                        otherItem.classList.remove('active');
+                    }
+                });
+            });
+        });
+    </script>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const faqItems = document.querySelectorAll('.faq-item');
+
+            faqItems.forEach(item => {
+                const question = item.querySelector('.faq-question');
+                question.addEventListener('click', () => {
+
+                    item.classList.toggle('active');
+
+                    faqItems.forEach(otherItem => {
+                        if (otherItem !== item) {
+                            otherItem.classList.remove('active');
+                        }
+                    });
+                });
+            });
+        });
+    </script>
+
+
+    <script>
+        document.getElementById('scrollBtn').addEventListener('click', function (e) {
+            e.preventDefault();
+            const target = document.querySelector('#fcfs_section');
+            const offsetTop = target.offsetTop;
+
+            window.scrollTo({
+                top: offsetTop,
+                behavior: 'smooth'
+            });
+        });
+    </script>
+
+    <link href="/Fcfss/Content/fcfs/css/Style_Frontpage.css" rel="stylesheet">
+    
+
+    <style>
+        .highlight-card {
+            padding: 5px;
+            border-radius: 15px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            min-height: 230px;
+            width: 100%;
+            /*text-align: center;*/
+        }
+
+            .highlight-card:hover {
+                transform: translateY(-5px);
+                box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+            }
+
+            .highlight-card p {
+                margin: 0;
+                color: #333;
+                font-size: 15px;
+            }
+
+
+        @media (max-width: 768px) {
+            .filter-mycontainer {
+                flex-wrap: wrap !important;
+                justify-content: center;
+            }
+        }
+    </style>
+
+
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const modal = document.getElementById("myPopupModal");
+            modal.style.display = "flex"; // Show on load
+        });
+
+        function closeModal() {
+            const modal = document.getElementById("myPopupModal");
+            modal.style.display = "none";
+        }
+
+        // Optional: close when clicking outside
+        window.onclick = function (event) {
+            const modal = document.getElementById("myPopupModal");
+            if (event.target === modal) modal.style.display = "none";
+        };
+    </script>
+
+
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="mycontainer">
+            <div class="header-content">
+                
+                <div class="logo">
+                    <a href="/Fcfss/">
+                        <img src="/Fcfss/Content/fcfs/images/logo-top-header.png" alt="UP HOUSING &amp; DEVELOPMENT BOARD">
+                    </a>
+                </div>
+
+
+                <div class="header-center">
+                    <h2 class="animated-title" data-text="READY TO MOVE FLATS – AVAILABLE PROPERTIES">
+                        READY TO MOVE FLATS – AVAILABLE PROPERTIES
+                    </h2>
+                </div>
+
+
+                <div class="user-actions">
+                        <a href="/Fcfss/"><i class="fas fa-home"></i> Home</a>
+                        <a href="/Fcfss/Home/PropertLogin">
+                            <i class="fas fa-user"></i>
+                            Emo/Zone Login
+                        </a>
+                        <a href="/Fcfss/Home/Login"><i class="fas fa-user"></i> Login</a>
+                        <a href="/Fcfss/MemberRegistration/MemberRegistration"><i class="fas fa-user-plus"></i> Register</a>
+                </div>
+
+                
+            </div>
+        </div>
+    </header>
+    <div class="main-content">
+        
+
+
+
+
+
+
+
+
+<div class="slider-container">
+    <div class="slider">
+	<div class="slide">
+            <img src="/Fcfss/Content/fcfs/banner/banner_2.jpeg" alt="Slide 2">
+
+        </div>
+        <div class="slide">
+            <img src="/Fcfss/Content/fcfs/banner/banner_1.JPG" alt="Slide 1">
+
+        </div>
+        
+        
+
+        
+    </div>
+
+
+    <!-- Static Overlay Text -->
+    <a href="#fcfs_section" id="scrollBtn" style="display:none">
+        <div class="overlay-text">
+            <h1 class="hide-mobile" style="color:white;">Welcome To</h1>
+            <h2 style="color:white;">UPAVP APARTMENTS</h2>
+            <p><b style="color: black; background-color: yellow; "> READY TO MOVE </b></p>
+            <p class="hide-mobile" style="color:#eeee00; "> <strong>Offered Under - First Come First Serve Scheme</strong></p>
+
+
+        </div>
+    </a>
+
+    <!-- Navigation Arrows -->
+    <div class="nav-arrow left ">❮</div>
+    <div class="nav-arrow right">❯</div>
+</div>
+
+
+<div class="container my-4" style="background-image: linear-gradient(#141b67,#324474);display:none">
+    <div>
+
+        <table width="100%">
+            <tbody><tr>
+                <td width="25%">
+                    <h3 style="color: white; text-align:center;">
+                        OFFERED
+                        APARTMENTS
+                    </h3>
+                </td>
+                <td width="25%"><h2 style="color: white; text-align: center;">45</h2> </td>
+                <td width="25%">
+                    <h3 style="color: white; text-align: center;">
+                        OFFERED
+                        APARTMENTS' UNITS
+                    </h3>
+                </td>
+                <td width="25%"><h2 style="color: white; text-align: center;">168</h2> </td>
+            </tr>
+        </tbody></table>
+    </div>
+</div>
+
+<div>
+    <table width="100%">
+        <tbody><tr>
+            <td width="100%" height="45px" style="background-image: linear-gradient(#141b67,#324474)">
+                <marquee _ngcontent-krv-c5="" direction="left" style="color: white; font-weight:bold;"> Disclaimer: The flat cost shown is estimated and excludes corpus fund, parking, and other miscellaneous charges. </marquee>
+            </td>
+        </tr>
+    </tbody></table>
+
+</div>
+<div style=" background-color: #ffffff; background-image: repeating-linear-gradient(23deg, #ffffff 0, #f9f8f8 1px, transparent 0px, #ffffff00 10px);">
+    <div class="container my-4" style="margin-left: 6%; margin-right: 6%;">
+        <div class="table-responsive">
+            <table class="table border-0 align-middle">
+                <tbody><tr>
+
+                    <td class="w-50 text-start" style="vertical-align: top;">
+                        <h1 class="fw-bold text-primary" style="text-align: left;">FIRST COME FIRST SERVE (FCFS)</h1>
+                        <h2 class="fw-bold" style="color: mediumvioletred; text-align: left;">U.P. Awas Evam Vikas Parishad</h2>
+
+                        <p class="text-justify" style="font-size: 17px; font-family: revert;">
+                            ➻ Welcome to the <b>First Come First Serve (FCFS) Scheme</b> — a gateway to effortless Apartment Unit (Flat) allotment. Under this scheme, available flats are offered to the public on a first-come, first-served basis. Individuals who apply first, as per availability, by paying a minimal registration fee, are given priority in the allotment process — ensuring a fair, transparent, and equal opportunity for all.
+                            <br><br>
+                            ➻  Whether you are looking for a new home or a valuable investment, <b>U.P. Awas Evam Vikas Parishad (UPAVP)</b> offers affordable housing options across UP. The scheme includes flats in various categories such as <b>1BHK, 2BHK, 3BHK, 4BHK</b>etc. catering to diverse needs and budgets.
+                            <br>
+                            ➻  This online platform ensures a <b>transparent, user-friendly, and simplified</b> process that allows applicants to:
+                            <b>
+                                <br>• Browse available listings in real time
+                                <br>• Enquire or register their interest
+
+                                <br> • buy a flat through booking online
+
+                            </b>
+                            <br>
+                            ➻ Successful applicants receive an official <b>Allotment Letter</b> from UPAVP, followed by the payment and registry process — making home ownership easier, faster, and more accessible than ever before.
+                        </p>
+                    </td>
+
+                    <!-- Right Section -->
+                    <td class="w-50 text-center hide-mobile" style="padding: 1%;">
+                        <img src="/Fcfss/Images/upavp_fcfs.png" class="img-fluid rotate-img" style="max-width: 500px; border-radius: 6px;" alt="FCFS Scheme Image">
+                    </td>
+                </tr>
+            </tbody></table>
+        </div>
+    </div>
+    <div class="mycontainer">
+
+        <section id="fcfs_section" class="filter-section">
+            <div style="text-align:center;">
+                <h2 class="fw-bold faq-title">
+                    <span class="faq-badge">🏢 </span> Offered Apartments
+                </h2>
+                <p class="text-secondary">Explore your dream home</p>
+                <br>
+            </div>
+            <div class="filter-mycontainer">
+
+                <div class="filter-group">
+                    <label for="city" style="margin-bottom:20px">
+                        <i class="fas fa-city"></i>
+                        City
+                    </label>
+                    <select id="city"><option value="">All Cities</option><option value="Agra">Agra</option><option value="Lucknow">Lucknow</option><option value="Moradabad">Moradabad</option><option value="Saharanpur">Saharanpur</option><option value="Ghaziabad">Ghaziabad</option><option value="Meerut">Meerut</option><option value="Kanpur">Kanpur</option><option value="Sultanpur">Sultanpur</option></select>
+                </div>
+
+
+                <div class="filter-group">
+                    <label for="price-slider">
+                        <i class="fas fa-indian-rupee-sign"></i>
+                        Max Price
+                    </label>
+                    <div class="range-mycontainer">
+                        <input type="range" min="779723" max="16908069" value="30000000" class="range-slider" id="price-slider">
+                        <div class="range-values">
+                            <span>₹0</span>
+                            <span id="max-price">₹1.69 Cr</span>
+                        </div>
+                    </div>
+                </div>
+
+
+                <div class="filter-group">
+                    <label for="bhk" style="margin-bottom:20px">
+                        <i class="fas fa-bed"></i>
+                        BHK
+                    </label>
+                    <select id="bhk" name="bhk">
+                        <option value="">Any Bhk</option>
+                            <option value="20">3 BHK + Store</option>
+                            <option value="21">1 BHK Type-A (G+3)</option>
+                            <option value="22">1 BHK (Super) Type-B (G+3)</option>
+                            <option value="23">F-64 - 2 BHK</option>
+                            <option value="24">F-84 - 2 BHK</option>
+                            <option value="17">1 BHK Type-A</option>
+                            <option value="18">1 BHK Type-B</option>
+                            <option value="19">2 BHK + Store</option>
+                            <option value="1">1 BHK</option>
+                            <option value="13">1 BHK F-32</option>
+                            <option value="2">2 BHK</option>
+                            <option value="9">2 B.H.K + Study</option>
+                            <option value="14">2 BHK F-57</option>
+                            <option value="15">2 BHK F-64</option>
+                            <option value="16">2 BHK F-100</option>
+                            <option value="3">3 BHK</option>
+                            <option value="6">3 B.H.K + Study</option>
+                            <option value="12">3 B.H.K + Servent</option>
+                            <option value="5">3 B.H.K + Study + Terrace</option>
+                            <option value="4">4 BHK</option>
+                            <option value="7">4 B.H.K + Study</option>
+                            <option value="8">Penthouse Diamond</option>
+                            <option value="10">Penthouse Ruby</option>
+                            <option value="11">Penthouse Pearl</option>
+                    </select>
+
+                </div>
+
+
+                <div class="filter-group">
+                    <label for="area-slider">
+                        <i class="fas fa-ruler-combined"></i>
+                        Max Area
+                    </label>
+                    <div class="range-mycontainer">
+                        <input type="range" min="28.2" max="253.63" value="200" class="range-slider" id="area-slider">
+                        <div class="range-values">
+                            <span>0 sqm</span>
+                            <span id="max-area">253.20 sqm</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="filter-actions">
+                    <button id="reset-filters" class="btn btn-secondary">
+                        <i class="fas fa-sync-alt"></i>
+                        Reset Filters
+                    </button>
+                    <button id="apply-filters" class="btn btn-primary">
+                        <i class="fas fa-search"></i>
+                        Search Properties
+                    </button>
+                </div>
+            </div>
+        </section>
+
+
+        <div class="section-title-mycontainer">
+            <h2 class="section-title">
+                <i class="fas fa-building"></i>
+                Available Properties in
+            </h2>
+            <span class="city-name" id="city-display">All Cities</span>
+        </div>
+        <div class="property-listings" id="property-mycontainer">
+            <div class="property-card" data-id="256" style="cursor:pointer;">
+                <div class="property-image" style="background-image: url('https://uphdb.in/fcfss/Content/DocumentImage/S_E_F_20251029173632616.jpg');">
+                    <span class="property-status">Ready To Move</span>
+                </div>
+                <div class="property-details">
+                    <h3 class="property-title">Sikandara Yojna,Agra</h3>
+                    <span class="property-location">Agra</span>
+                    <div class="property-features">
+                        <div class="feature-item">
+                            <i class="fas fa-bed"></i> 2 BHK
+                        </div>
+                    </div>
+                    <div class="property-features">
+                        <div class="feature-item">
+                            <i class="fas fa-ruler-combined"></i> 113.41 sqm
+                        </div>
+                    </div>
+                    <div class="property-price">
+                        <i class="fas fa-tag"></i> 64.00 L - 67.20 L
+                    </div>
+                    <a href="/Fcfss/User/ViewEnclave?schemeId=256&amp;title=Sikandara%20Yojna%2CAgra" class="btn-view">
+                        <i class="fas fa-eye"></i> View Details
+                    </a>
+                </div>
+            </div>
+            
+            <div class="property-card" data-id="361" style="cursor:pointer;">
+                <div class="property-image" style="background-image: url('https://uphdb.in/fcfss/Content/DocumentImage/S_E_F_20251028131446209.jpg');">
+                    <span class="property-status">Ready To Move</span>
+                </div>
+                <div class="property-details">
+                    <h3 class="property-title">Vrindavan Yojna No.- 3</h3>
+                    <span class="property-location">Lucknow</span>
+                    <div class="property-features">
+                        <div class="feature-item">
+                            <i class="fas fa-bed"></i> 3 BHK To 3 B.H.K + Servent
+                        </div>
+                    </div>
+                    <div class="property-features">
+                        <div class="feature-item">
+                            <i class="fas fa-ruler-combined"></i> 153.63 - 173.78 sqm
+                        </div>
+                    </div>
+                    <div class="property-price">
+                        <i class="fas fa-tag"></i> 86.82 L - 98.00 L
+                    </div>
+                    <a href="/Fcfss/User/ViewEnclave?schemeId=361&amp;title=Vrindavan%20Yojna%20No.-%203" class="btn-view">
+                        <i class="fas fa-eye"></i> View Details
+                    </a>
+                </div>
+            </div>
+            
+            <div class="property-card" data-id="362" style="cursor:pointer;">
+                <div class="property-image" style="background-image: url('https://uphdb.in/fcfss/Content/DocumentImage/S_E_F_20251028131511874.jpg');">
+                    <span class="property-status">Ready To Move</span>
+                </div>
+                <div class="property-details">
+                    <h3 class="property-title">Vrindavan Yojna No.-4</h3>
+                    <span class="property-location">Lucknow</span>
+                    <div class="property-features">
+                        <div class="feature-item">
+                            <i class="fas fa-bed"></i> 1 BHK To 4 BHK
+                        </div>
+                    </div>
+                    <div class="property-features">
+                        <div class="feature-item">
+                            <i class="fas fa-ruler-combined"></i> 29.50 - 253.63 sqm
+                        </div>
+                    </div>
+                    <div class="property-price">
+                        <i class="fas fa-tag"></i> 16.33 L - 1.69 Cr
+                    </div>
+                    <a href="/Fcfss/User/ViewEnclave?schemeId=362&amp;title=Vrindavan%20Yojna%20No.-4" class="btn-view">
+                        <i class="fas fa-eye"></i> View Details
+                    </a>
+                </div>
+            </div>
+            
+            <div class="property-card" data-id="375" style="cursor:pointer;">
+                <div class="property-image" style="background-image: url('https://uphdb.in/fcfss/Content/DocumentImage/S_E_F_20251029165244561.png');">
+                    <span class="property-status">Ready To Move</span>
+                </div>
+                <div class="property-details">
+                    <h3 class="property-title">Majhola Scheme No.4 (Part-2)</h3>
+                    <span class="property-location">Moradabad</span>
+                    <div class="property-features">
+                        <div class="feature-item">
+                            <i class="fas fa-bed"></i> 1 BHK To 2 BHK
+                        </div>
+                    </div>
+                    <div class="property-features">
+                        <div class="feature-item">
+                            <i class="fas fa-ruler-combined"></i> 34.07 - 56.11 sqm
+                        </div>
+                    </div>
+                    <div class="property-price">
+                        <i class="fas fa-tag"></i> 18.16 L - 30.29 L
+                    </div>
+                    <a href="/Fcfss/User/ViewEnclave?schemeId=375&amp;title=Majhola%20Scheme%20No.4%20(Part-2)" class="btn-view">
+                        <i class="fas fa-eye"></i> View Details
+                    </a>
+                </div>
+            </div>
+            
+            <div class="property-card" data-id="391" style="cursor:pointer;">
+                <div class="property-image" style="background-image: url('https://uphdb.in/fcfss/Content/DocumentImage/S_E_F_20251029172248517.jpg');">
+                    <span class="property-status">Ready To Move</span>
+                </div>
+                <div class="property-details">
+                    <h3 class="property-title">SHAKUMBHARI  VIHAR (NO-8)</h3>
+                    <span class="property-location">Saharanpur</span>
+                    <div class="property-features">
+                        <div class="feature-item">
+                            <i class="fas fa-bed"></i> 1 BHK To 2 BHK
+                        </div>
+                    </div>
+                    <div class="property-features">
+                        <div class="feature-item">
+                            <i class="fas fa-ruler-combined"></i> 44.97 - 69.71 sqm
+                        </div>
+                    </div>
+                    <div class="property-price">
+                        <i class="fas fa-tag"></i> 17.31 L - 27.01 L
+                    </div>
+                    <a href="/Fcfss/User/ViewEnclave?schemeId=391&amp;title=SHAKUMBHARI%20%20VIHAR%20(NO-8)" class="btn-view">
+                        <i class="fas fa-eye"></i> View Details
+                    </a>
+                </div>
+            </div>
+            </div>
+
+
+        <div class="pagination" id="pagination"><a href="#" class="active" data-page="1">1</a><a href="#" data-page="2">2</a><a href="#" data-page="3">3</a><a href="#" class="next" data-page="next">Next »</a></div>
+    </div>
+    <div class="mycontainer" style="background-image: linear-gradient(135deg, #def3fa, #e6dddd); padding: 40px 0;">
+
+        <section id="fcfs_section" class="filter-section text-center">
+            <div style="text-align: center; margin-bottom: 20px;">
+                <h2 class="fw-bold faq-title" style="color:#0d6efd; margin-bottom: 5px;">
+                    🌟 Salient Features of FCFS (Booking Period 30.10.2025 to 31.01.2026)
+                </h2>
+                <p class="text-secondary mb-4" style="font-size: 16px;display:none">
+                    Explore your dream home with <b>U.P. Awas Evam Vikas Parishad</b>
+                </p>
+            </div>
+
+            <div class="filter-mycontainer" style="display: flex; flex-wrap: nowrap; justify-content: center; gap: 10px; overflow-x: auto; max-width: 100%; padding: 10px;">
+
+
+                <div class="filter-group">
+                    <div class="card highlight-card" style="background: linear-gradient(135deg, #cce5ff, #e0f7fa);">
+                        <label style="margin-bottom: 20px; font-size: 20px; color:#0d6efd;">
+                            <i class="fas fa-city"></i> Attractive Discounts <span style="color:red">*</span>
+                        </label>
+                        <p style="text-align: left; font-size: 16px;">💰 15% discount on making full payment within  <b>60 days</b>.</p>
+                        <p style="text-align: left; font-size: 16px;">💰 10% discount on making full payment within   <b>61-90 days</b>.</p>
+                        <p style="text-align: left; font-size: 14px;"> <span style="color:red;font-size:larger">*</span> Discounted rate can not be lesser than original costing of the flat </p>
+                        <p style="text-align: left; font-size: 14px;">
+                            <span style="color:red;font-size:larger">*</span> To avail the discount, the total property cost must be paid within the stipulated time.
+                            The total property cost includes the flat cost and miscellaneous charges like Corpus Fund, parking, registry execution fee,
+                            water and sewer connection charges, advertisement fee and 18% GST, along with 1% of the property cost as TDS for properties valued above ₹50 lakhs.
+                        </p>
+                    </div>
+                </div>
+
+
+                <div class="filter-group">
+                    <div class="card highlight-card" style="background: linear-gradient(135deg, #d1f7c4, #e6ffe6); ">
+                        <label style="margin-bottom: 20px; font-size: 20px; color:#198754; ">
+                            <i class="fas fa-indian-rupee-sign"></i> Installment Facilty
+                        </label>
+                        <p>🏠 10 years monthly installment payment option also available.</p>
+                        <p>🏠 Interest Rate (MCLR+1)% </p>
+                        <br>
+                        <label style="font-size: 20px;">
+                            <i class="fas fa-bed"></i> Project Highlights
+                        </label>
+                        <p>🏢 RERA approved</p>
+                        <p>🏢 No hidden charges </p>
+                        <p>🏢 Undisputed properties</p>
+                    </div>
+                </div>
+
+
+                
+
+
+                <div class="filter-group">
+                    <div class="card highlight-card" style="background: linear-gradient(135deg, #ffd6e8, #fff0f5); ">
+                        <label style="margin-bottom: 1px; font-size: 20px; color:#d63384;">
+                            <i class="fas fa-atom"></i> Easeful Possession
+                        </label>
+                        <p style="text-align: left; font-size: 16px;">🏘️ Possession on making 25% of full payment for Working/Retired employees of govt./semi govt. deptt/PSU/Security Services officer/employee, Working/Ex-Soldiers  #.</p>
+                        <p style="text-align: left; font-size: 16px;">🏘️  Possession on making 50% of full payment for General Public  #</p>
+                        <p style="text-align: left; font-size: 14px;"># Subject to applicable payment made within 60 days </p>
+                    </div>
+                </div>
+
+
+
+
+
+            </div>
+        </section>
+
+
+    </div>
+</div>
+
+
+
+
+<section class="video-section container my-5" style="margin-left: auto; margin-right: auto; width: 95%;
+                background-color: #def3fa; border-radius: 15px;
+                padding: 20px; box-shadow: 0 8px 20px rgba(0,0,0,0.1); text-align:center;">
+
+    <div class="text-center mb-4">
+        <h2 class="fw-bold faq-title">
+            <span class="faq-badge">Video</span> Watch Highlights
+        </h2>
+        <p class="text-secondary">Get a quick overview of UPAVP schemes</p>
+    </div>
+
+    <div class="video-wrapper" style="position: relative; width: 100%; padding-top: 35%; border-radius: 15px; overflow: hidden; box-shadow: 0 6px 20px rgba(0,0,0,0.2); cursor: pointer;">
+
+        <img src="/Fcfss/Images/FCFS.png" alt="UPAVP Video" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; display: block;">
+    </div>
+</section>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<section class="faq-section container my-5" style="margin-left: auto; margin-right: auto; max-width:95%; width: 95%;">
+    <div class="faq-bg-overlay"></div>
+
+
+
+    <div class="text-center mb-12">
+        <h2 class="fw-bold faq-title">
+            <span class="faq-badge">FAQ</span> Frequently Asked Questions
+        </h2>
+    </div>
+
+
+    <div class="faq-item">
+        <div class="faq-question">
+            What is a FCFS scheme? *
+            <span class="faq-icon">+</span>
+        </div>
+        <div class="faq-answer">
+            FCFS is a scheme on which vacant flats are being offered for sale on 'First Come First Serve' basis.
+        </div>
+    </div>
+
+    <div class="faq-item">
+        <div class="faq-question">
+            Which types of properties are offered under FCFS scheme? *
+            <span class="faq-icon">+</span>
+        </div>
+        <div class="faq-answer">
+            Under FCFS scheme residential flats (1BHK, 2BHK, 3BHK, 4BHK etc.) are offered available in various UPAVP schemes.
+        </div>
+    </div>
+
+    <div class="faq-item">
+        <div class="faq-question">
+            Who can apply for flats booking under FCFS scheme? *
+            <span class="faq-icon">+</span>
+        </div>
+        <div class="faq-answer">
+            Any person having Indian citizenship &amp; 18+ years old can apply under this scheme.
+        </div>
+    </div>
+
+    <div class="faq-item">
+        <div class="faq-question">
+            What is the booking fee under FCFS scheme? *
+            <span class="faq-icon">+</span>
+        </div>
+        <div class="faq-answer">
+            The booking fee is 5% of total cost of flats.
+        </div>
+    </div>
+
+    <!-- New FAQs -->
+    <div class="faq-item">
+        <div class="faq-question">
+            What are the discount criteria on booked flats? *
+            <span class="faq-icon">+</span>
+        </div>
+        <div class="faq-answer">
+            15% &amp; 10% discount on total cost will be applicable, if full payment made within 60 days &amp; 61-90 days respectively.
+        </div>
+    </div>
+
+    <div class="faq-item">
+        <div class="faq-question">
+            Is there flats offered under various projects are RERA approved? *
+            <span class="faq-icon">+</span>
+        </div>
+        <div class="faq-answer">
+            Yes, all flats offered under various projects are RERA approved.
+        </div>
+    </div>
+
+    <div class="faq-item">
+        <div class="faq-question">
+            What are the Helpdesk support details for FCFS? *
+            <span class="faq-icon">+</span>
+        </div>
+        <div class="faq-answer">
+            Toll Free No. 1800-180-5333 &amp; 0522-2236803.
+        </div>
+    </div>
+
+    <div class="faq-item">
+        <div class="faq-question">
+            How many flats can be booked by any person? *
+            <span class="faq-icon">+</span>
+        </div>
+        <div class="faq-answer">
+            There is no such restriction on number of flat booking.
+        </div>
+    </div>
+
+
+
+</section>
+
+
+
+
+<div id="loader" style="display: none; position: fixed; top: 0; left: 0;
+     width: 100%; height: 100%; background: rgba(255,255,255,0.8);
+     z-index: 9999; text-align: center; padding-top: 200px;">
+    <img src="/Fcfss/Images/GFG.jpg" alt="Loading..." style="width: 150px; height: auto;">
+    <div style="margin-top: 20px; font-size: 18px; color: #333;">Loading, please wait...</div>
+</div>
+
+
+
+
+
+
+    </div>
+
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="mycontainer">
+
+            
+
+
+            <div class="footer-content" style="text-align: center;">
+                <p>
+                    This Website Belongs To Department Of Uttar Pradesh Housing And Development Board |
+                    104 Mahatma Gandhi Road, Lucknow - 226 001 (U.P) |
+                </p>
+                <p>
+                    Query and Help Desk: 1800-180-5333 (Toll Free) , 0522-3128502 (Landline No.) ,8189081666 (आशीष सिंह)| (10:00 AM to 6:30 PM) |
+                </p>
+                <p>
+                    Technical Support: +91 - 7705002281 | Monday - Friday (10:00 AM to 6:30 PM) |
+                </p>
+
+                <p>
+                    Design and Developed By: PMU CELL
+                </p>
+
+
+
+            </div>
+        </div>
+    </footer>
+
+
+
+
+    
+    <script>
+        $(document).ready(function () {
+            $('.btn-view').on('click', function () {
+                $('#loader').show();
+            });
+        });
+    </script>
+
+
+    <script>
+    const wrapper = document.querySelector('.video-wrapper');
+
+    wrapper.addEventListener('click', function () {
+        const video = document.createElement('video');
+        video.src = '/Fcfss/Video/FCFSVideo.mp4';
+        video.autoplay = true;
+        video.muted = true;
+        video.style.position = "absolute";
+        video.style.top = "0";
+        video.style.left = "0";
+        video.style.width = "100%";
+        video.style.height = "100%";
+        video.style.objectFit = "cover";
+        video.setAttribute('playsinline', '');
+
+        wrapper.innerHTML = '';
+        wrapper.appendChild(video);
+    });
+    </script>
+    <script>
+        const wrapper = document.querySelector('.video-wrapper');
+        const thumbnail = wrapper.querySelector('img');
+
+        wrapper.addEventListener('click', function () {
+            const video = document.createElement('video');
+            video.src = '/Video/FCFSVideo.mp4';
+            video.controls = true;
+            video.autoplay = true;
+            video.muted = true;
+            video.style.position = "absolute";
+            video.style.top = "0";
+            video.style.left = "0";
+            video.style.width = "100%";
+            video.style.height = "100%";
+            video.style.objectFit = "cover";
+            video.setAttribute('playsinline', '');
+
+            wrapper.innerHTML = '';
+            wrapper.appendChild(video);
+        });
+
+    </script>
+
+
+    <script>
+    $(document).ready(function () {
+
+
+        const baseViewEnclaveUrl = '/Fcfss/User/ViewEnclave';
+
+        const schemeEncryptMap = {"256":"256","361":"361","362":"362","375":"375","391":"391","402":"402","403":"403","417":"417","418":"418","422":"422","439":"439","482":"482","483":"483"};
+        const dtlist = {"SchemeData":[{"tblname":"SchemeData","id":256,"title":"Sikandara Yojna,Agra","location":"Agra","bhk":"2 BHK","bhkid":"2 BHK","area":"113.41","price":"64.00 L - 67.20 L","minPrice":6400348.00,"maxPrice":6720366.00,"minArea":113.41,"maxArea":113.41,"status":"Ready To Move","image":"https://uphdb.in/fcfss/Content/DocumentImage/S_E_F_20251029173632616.jpg"},{"tblname":"SchemeData","id":361,"title":"Vrindavan Yojna No.- 3","location":"Lucknow","bhk":"3 BHK To 3 B.H.K + Servent","bhkid":"3 BHK To 12 BHK","area":"153.63 - 173.78","price":"86.82 L - 98.00 L","minPrice":8682395.00,"maxPrice":9799763.00,"minArea":153.63,"maxArea":173.78,"status":"Ready To Move","image":"https://uphdb.in/fcfss/Content/DocumentImage/S_E_F_20251028131446209.jpg"},{"tblname":"SchemeData","id":362,"title":"Vrindavan Yojna No.-4","location":"Lucknow","bhk":"1 BHK To 4 BHK","bhkid":"1 BHK To 4 BHK","area":"29.50 - 253.63","price":"16.33 L - 1.69 Cr","minPrice":1632697.00,"maxPrice":16908069.00,"minArea":29.50,"maxArea":253.63,"status":"Ready To Move","image":"https://uphdb.in/fcfss/Content/DocumentImage/S_E_F_20251028131511874.jpg"},{"tblname":"SchemeData","id":375,"title":"Majhola Scheme No.4 (Part-2)","location":"Moradabad","bhk":"1 BHK To 2 BHK","bhkid":"1 BHK To 2 BHK","area":"34.07 - 56.11","price":"18.16 L - 30.29 L","minPrice":1816200.00,"maxPrice":3028500.00,"minArea":34.07,"maxArea":56.11,"status":"Ready To Move","image":"https://uphdb.in/fcfss/Content/DocumentImage/S_E_F_20251029165244561.png"},{"tblname":"SchemeData","id":391,"title":"SHAKUMBHARI  VIHAR (NO-8)","location":"Saharanpur","bhk":"1 BHK To 2 BHK","bhkid":"1 BHK To 2 BHK","area":"44.97 - 69.71","price":"17.31 L - 27.01 L","minPrice":1730860.00,"maxPrice":2700700.00,"minArea":44.97,"maxArea":69.71,"status":"Ready To Move","image":"https://uphdb.in/fcfss/Content/DocumentImage/S_E_F_20251029172248517.jpg"},{"tblname":"SchemeData","id":402,"title":"Gokul Gram( Bibi Kheda )","location":"Lucknow","bhk":"1 BHK","bhkid":"1 BHK","area":"30.57","price":"11.69 L - 12.74 L","minPrice":1169020.00,"maxPrice":1274232.00,"minArea":30.57,"maxArea":30.57,"status":"Ready To Move","image":"https://uphdb.in/fcfss/Content/DocumentImage/S_E_F_20251029192812438.png"},{"tblname":"SchemeData","id":403,"title":"AVADH VIHAR YOJNA, LUCKNOW","location":"Lucknow","bhk":"3 BHK + Store To 3 B.H.K + Servent","bhkid":"20 BHK To 12 BHK","area":"37.34 - 161.14","price":"14.05 L - 1.07 Cr","minPrice":1405200.00,"maxPrice":10707200.00,"minArea":37.34,"maxArea":161.14,"status":"Ready To Move","image":"https://uphdb.in/fcfss/Content/DocumentImage/S_E_F_20251028130145629.jpg"},{"tblname":"SchemeData","id":417,"title":"Siddharth Vihar Yojna,Ghaziabad","location":"Ghaziabad","bhk":"1 BHK","bhkid":"1 BHK","area":"47.73","price":"29.80 L - 36.40 L","minPrice":2979607.00,"maxPrice":3639858.00,"minArea":47.73,"maxArea":47.73,"status":"Ready To Move","image":"https://uphdb.in/fcfss/Content/DocumentImage/S_E_F_20251113142319540.jpg"},{"tblname":"SchemeData","id":418,"title":"Mandola Vihar Yojna, Ghaziabad","location":"Ghaziabad","bhk":"1 BHK To 3 BHK","bhkid":"1 BHK To 3 BHK","area":"28.41 - 86.04","price":"7.80 L - 41.20 L","minPrice":779723.00,"maxPrice":4120006.00,"minArea":28.41,"maxArea":86.04,"status":"Ready To Move","image":"https://uphdb.in/fcfss/Content/DocumentImage/S_E_F_20251028191208626.jpg"},{"tblname":"SchemeData","id":422,"title":"Sch. No-11,(Jagriti Vihar-Ext.)","location":"Meerut","bhk":"1 BHK F-32 To 2 BHK F-100","bhkid":"13 BHK To 16 BHK","area":"32.95 - 99.84","price":"8.62 L - 40.97 L","minPrice":861902.00,"maxPrice":4097461.00,"minArea":32.95,"maxArea":99.84,"status":"Ready To Move","image":"https://uphdb.in/fcfss/Content/DocumentImage/S_E_F_20251029182325711.jpg"},{"tblname":"SchemeData","id":439,"title":"GOKUL GRAM (MUNNU KHERA)","location":"Lucknow","bhk":"1 BHK To 2 BHK","bhkid":"1 BHK To 2 BHK","area":"33.69 - 47.38","price":"12.59 L - 20.19 L","minPrice":1259488.00,"maxPrice":2018992.00,"minArea":33.69,"maxArea":47.38,"status":"Ready To Move","image":"https://uphdb.in/fcfss/Content/DocumentImage/S_E_F_20251029174748446.jpg"},{"tblname":"SchemeData","id":482,"title":"Scheme No-3(Sector-E)","location":"Kanpur","bhk":"2 BHK","bhkid":"2 BHK","area":"55.63 - 73.72","price":"49.43 L - 53.77 L","minPrice":4943000.00,"maxPrice":5377000.00,"minArea":55.63,"maxArea":73.72,"status":"Ready To Move","image":"https://uphdb.in/fcfss/Content/DocumentImage/S_E_F_20251029180730402.jpg"},{"tblname":"SchemeData","id":483,"title":"(LOHRAMAU) LOHRAMAU SCHEME","location":"Sultanpur","bhk":"1 BHK To 2 BHK","bhkid":"1 BHK To 2 BHK","area":"28.20 - 44.38","price":"12.22 L - 26.26 L","minPrice":1222000.00,"maxPrice":2626160.00,"minArea":28.20,"maxArea":44.38,"status":"Ready To Move","image":"https://uphdb.in/fcfss/Content/DocumentImage/S_E_F_20251029205512770.png"}]};
+        const properties = (dtlist && dtlist["SchemeData"]) ? dtlist["SchemeData"] : [];
+
+        if (properties.length === 0) {
+            console.log("No property data available");
+        }
+
+        let filteredProperties = [...properties];
+        let currentPage = 1;
+        const propertiesPerPage = 5;
+
+        const priceSlider = document.getElementById('price-slider');
+        const areaSlider = document.getElementById('area-slider');
+        const maxPriceDisplay = document.getElementById('max-price');
+        const maxAreaDisplay = document.getElementById('max-area');
+        const cityDisplay = document.getElementById('city-display');
+
+        function formatPrice(price) {
+            price = parseFloat(price);
+            if (price >= 10000000) {
+                return '₹' + (price / 10000000).toFixed(2) + ' Cr';
+            } else if (price >= 100000) {
+                return '₹' + (price / 100000).toFixed(2) + ' L';
+            } else {
+                return '₹' + price.toFixed(2);
+            }
+        }
+
+        function formatArea(area) {
+            return parseFloat(area).toFixed(2) + ' sqm';
+        }
+
+        function populateCities() {
+            if (properties.length === 0) return;
+            let cities = [...new Set(properties.map(p => p.location))];
+            const citySelect = $('#city');
+            citySelect.empty();
+            citySelect.append(`<option value="">All Cities</option>`);
+            cities.forEach(city => {
+                citySelect.append(`<option value="${city}">${city}</option>`);
+            });
+        }
+
+        function populateBhk() {
+            if (properties.length === 0) return;
+            let bhks = [];
+            properties.forEach(p => {
+                if (p.bhk) {
+                    let matches = p.bhk.match(/\d+/g);
+                    if (matches) {
+                        let minBhk = parseInt(matches[0]);
+                        let maxBhk = parseInt(matches[matches.length - 1]);
+                        for (let i = minBhk; i <= maxBhk; i++) {
+                            bhks.push(i);
+                        }
+                    }
+                }
+            });
+            bhks = [...new Set(bhks)].sort((a, b) => a - b);
+            const bhkSelect = $('#bhk');
+            bhkSelect.empty();
+            bhkSelect.append(`<option value="">Any BHK</option>`);
+            bhks.forEach(bhk => {
+                bhkSelect.append(`<option value="${bhk}">${bhk} BHK</option>`);
+            });
+        }
+
+        function setPriceRange() {
+            if (properties.length === 0) return;
+            const minPrice = Math.min(...properties.map(p => p.minPrice));
+            const maxPrice = Math.max(...properties.map(p => p.maxPrice));
+            priceSlider.min = minPrice;
+            priceSlider.max = maxPrice;
+            priceSlider.value = maxPrice;
+            maxPriceDisplay.textContent = formatPrice(maxPrice);
+        }
+
+        function setAreaRange() {
+            if (properties.length === 0) return;
+            const minArea = Math.min(...properties.map(p => p.minArea));
+            const maxArea = Math.max(...properties.map(p => p.maxArea));
+            areaSlider.min = minArea;
+            areaSlider.max = maxArea;
+            areaSlider.value = maxArea;
+            maxAreaDisplay.textContent = formatArea(maxArea);
+        }
+
+        function updateCityDisplay() {
+            const city = $('#city').val();
+            if (city) {
+                cityDisplay.textContent = city.charAt(0).toUpperCase() + city.slice(1);
+            } else {
+                cityDisplay.textContent = "All Cities";
+            }
+        }
+        function renderProperties() {
+            const startIndex = (currentPage - 1) * propertiesPerPage;
+            const endIndex = startIndex + propertiesPerPage;
+            const paginatedProperties = filteredProperties.slice(startIndex, endIndex);
+
+            let html = '';
+
+            if (paginatedProperties.length === 0) {
+                html = '<div style="grid-column: 1/-1; text-align: center; padding: 40px;"><h3>No properties found matching your criteria</h3></div>';
+            } else {
+                paginatedProperties.forEach(property => {
+                    let encryptedId = schemeEncryptMap[property.id.toString()] || schemeEncryptMap[property.id];
+                    if (!encryptedId) {
+                        console.warn("Encrypted ID not found for property ID:", property.id);
+                        encryptedId = "";
+                    }
+
+                    const propertyUrl = `${baseViewEnclaveUrl}?schemeId=${encodeURIComponent(encryptedId)}&title=${encodeURIComponent(property.title)}`;
+
+                    html += `
+            <div class="property-card" data-id="${property.id}" style="cursor:pointer;">
+                <div class="property-image" style="background-image: url('${property.image}');">
+                    <span class="property-status">${property.status}</span>
+                </div>
+                <div class="property-details">
+                    <h3 class="property-title">${property.title}</h3>
+                    <span class="property-location">${property.location}</span>
+                    <div class="property-features">
+                        <div class="feature-item">
+                            <i class="fas fa-bed"></i> ${property.bhk}
+                        </div>
+                    </div>
+                    <div class="property-features">
+                        <div class="feature-item">
+                            <i class="fas fa-ruler-combined"></i> ${property.area} sqm
+                        </div>
+                    </div>
+                    <div class="property-price">
+                        <i class="fas fa-tag"></i> ${property.price}
+                    </div>
+                    <a href="${propertyUrl}" class="btn-view">
+                        <i class="fas fa-eye"></i> View Details
+                    </a>
+                </div>
+            </div>
+            `;
+                });
+            }
+
+            $('#property-mycontainer').html(html);
+
+            // Navigate to property detail when card is clicked
+            $('#property-mycontainer .property-card').click(function (e) {
+                // Prevent click if "View Details" link is clicked
+                if (!$(e.target).closest('a.btn-view').length) {
+                    const id = $(this).data('id');
+                    let encryptedId = schemeEncryptMap[id.toString()] || schemeEncryptMap[id];
+                    const propertyUrl = `${baseViewEnclaveUrl}?schemeId=${encodeURIComponent(encryptedId)}&title=${encodeURIComponent(filteredProperties.find(p => p.id === id).title)}`;
+                    window.location.href = propertyUrl;
+                }
+            });
+
+            renderPagination();
+        }
+
+        //function renderProperties() {
+        //    const startIndex = (currentPage - 1) * propertiesPerPage;
+        //    const endIndex = startIndex + propertiesPerPage;
+        //    const paginatedProperties = filteredProperties.slice(startIndex, endIndex);
+
+        //    let html = '';
+
+        //    if (paginatedProperties.length === 0) {
+        //        html = '<div style="grid-column: 1/-1; text-align: center; padding: 40px;"><h3>No properties found matching your criteria</h3></div>';
+        //    } else {
+        //        paginatedProperties.forEach(property => {
+        //            let encryptedId = schemeEncryptMap[property.id.toString()] || schemeEncryptMap[property.id];
+        //            if (!encryptedId) {
+        //                console.warn("Encrypted ID not found for property ID:", property.id);
+        //                encryptedId = "";
+        //            }
+
+
+        //            const propertyUrl = `${baseViewEnclaveUrl}?schemeId=${encodeURIComponent(encryptedId)}&title=${encodeURIComponent(property.title)}`;
+
+        //            html += `
+        //            <div class="property-card" data-id="${property.id}">
+        //                <div class="property-image" style="background-image: url('${property.image}');">
+        //                    <span class="property-status">${property.status}</span>
+        //                </div>
+        //                <div class="property-details">
+        //                    <h3 class="property-title">${property.title}</h3>
+        //                    <span class="property-location">${property.location}</span>
+        //                    <div class="property-features">
+        //                        <div class="feature-item">
+        //                            <i class="fas fa-bed"></i> ${property.bhk}
+        //                        </div>
+        //                    </div>
+        //                    <div class="property-features">
+        //                        <div class="feature-item">
+        //                            <i class="fas fa-ruler-combined"></i> ${property.area} sqm
+        //                        </div>
+        //                    </div>
+        //                    <div class="property-price">
+        //                        <i class="fas fa-tag"></i> ${property.price}
+        //                    </div>
+        //                    <a href="${propertyUrl}" class="btn-view">
+        //                        <i class="fas fa-eye"></i> View Details
+        //                    </a>
+        //                </div>
+        //            </div>
+        //            `;
+        //        });
+        //    }
+
+        //    $('#property-mycontainer').html(html);
+        //    renderPagination();
+        //}
+
+        function renderPagination() {
+            const totalPages = Math.ceil(filteredProperties.length / propertiesPerPage);
+            let html = '';
+            if (totalPages > 1) {
+                if (currentPage > 1) {
+                    html += `<a href="#" class="prev" data-page="prev">&laquo; Prev</a>`;
+                }
+                for (let i = 1; i <= totalPages; i++) {
+                    if (i === currentPage) {
+                        html += `<a href="#" class="active" data-page="${i}">${i}</a>`;
+                    } else {
+                        html += `<a href="#" data-page="${i}">${i}</a>`;
+                    }
+                }
+                if (currentPage < totalPages) {
+                    html += `<a href="#" class="next" data-page="next">Next &raquo;</a>`;
+                }
+            }
+            $('#pagination').html(html);
+        }
+
+        function filterProperties() {
+            const city = $('#city').val();
+            const maxPrice = parseFloat(priceSlider.value);
+            const bhk = $('#bhk').val();
+            const maxArea = parseFloat(areaSlider.value);
+
+            filteredProperties = properties.filter(property => {
+                if (city && property.location.toLowerCase() !== city.toLowerCase()) {
+                    return false;
+                }
+                if (bhk) {
+                    let matches = property.bhkid.match(/\d+/g);
+                    if (matches) {
+                        let minBhk = parseInt(matches[0]);
+                        let maxBhk = matches.length > 1 ? parseInt(matches[matches.length - 1]) : minBhk;
+                        if (parseInt(bhk) < minBhk || parseInt(bhk) > maxBhk) {
+                            return false;
+                        }
+                    } else {
+                        return false;
+                    }
+                }
+                if (maxPrice && property.minPrice >= maxPrice) {
+                    return false;
+                }
+                if (maxArea && property.minArea >= maxArea) {
+                    return false;
+                }
+                return true;
+            });
+
+            currentPage = 1;
+            updateCityDisplay();
+            renderProperties();
+        }
+
+        if (properties.length > 0) {
+            populateCities();
+           /* populateBhk();*/
+            setPriceRange();
+            setAreaRange();
+        }
+
+        maxPriceDisplay.textContent = formatPrice(priceSlider.value);
+        maxAreaDisplay.textContent = formatArea(areaSlider.value);
+
+        priceSlider.addEventListener('input', function () {
+            maxPriceDisplay.textContent = formatPrice(this.value);
+        });
+
+        areaSlider.addEventListener('input', function () {
+            maxAreaDisplay.textContent = formatArea(this.value);
+        });
+
+        $('#apply-filters').click(filterProperties);
+        $('#city').change(filterProperties);
+
+        $('#reset-filters').click(function () {
+            $('#city').val('');
+            $('#bhk').val('');
+
+            if (properties.length > 0) {
+                const minPrice = Math.min(...properties.map(p => p.minPrice));
+                const maxPrice = Math.max(...properties.map(p => p.maxPrice));
+                priceSlider.min = minPrice;
+                priceSlider.max = maxPrice;
+                priceSlider.value = maxPrice;
+                $('#max-price').text(formatPrice(maxPrice));
+            }
+
+            if (properties.length > 0) {
+                const minArea = Math.min(...properties.map(p => p.minArea));
+                const maxArea = Math.max(...properties.map(p => p.maxArea));
+                areaSlider.min = minArea;
+                areaSlider.max = maxArea;
+                areaSlider.value = maxArea;
+                $('#max-area').text(formatArea(maxArea));
+            }
+
+            filteredProperties = [...properties];
+            currentPage = 1;
+            updateCityDisplay();
+            renderProperties();
+        });
+
+        $(document).on('click', '#pagination a', function (e) {
+            e.preventDefault();
+            const action = $(this).data('page');
+            if (action === 'prev' && currentPage > 1) {
+                currentPage--;
+            } else if (action === 'next' && currentPage < Math.ceil(filteredProperties.length / propertiesPerPage)) {
+                currentPage++;
+            } else if (!$(this).hasClass('active')) {
+                currentPage = parseInt($(this).text());
+            }
+            renderProperties();
+            $('html, body').animate({
+                scrollTop: $('#property-mycontainer').offset().top - 20
+            }, 300);
+        });
+
+        updateCityDisplay();
+        renderProperties();
+    });
+    </script>
+
+
+    
+
+
+
+</body></html>
